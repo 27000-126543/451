@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    min-height: 100vh;
+  }
+
+  body {
+    @apply font-sans text-slate-200 antialiased;
+    background:
+      radial-gradient(ellipse at top, rgba(10, 35, 66, 0.8) 0%, transparent 55%),
+      radial-gradient(ellipse at bottom, rgba(7, 24, 46, 1) 0%, #040e1c 100%);
+    background-attachment: fixed;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-deep-900/40;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-deep-600/60 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-deep-500/80;
+  }
+
+  select,
+  input {
+    @apply outline-none;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-deep-800/60 backdrop-blur-xl border border-white/5 rounded-xl shadow-card shadow-inset;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-accent-success/20 hover:shadow-glow;
+  }
+
+  .kpi-card {
+    @apply relative overflow-hidden rounded-xl p-5 border bg-gradient-to-br transition-all duration-300;
+  }
+
+  .kpi-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        600px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(32, 201, 151, 0.08),
+        transparent 40%
+      );
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .kpi-card:hover::before {
+    opacity: 1;
+  }
+
+  .section-title {
+    @apply flex items-center gap-2 mb-4 text-sm font-display font-semibold text-slate-100 uppercase tracking-[0.15em];
+  }
+
+  .section-title-dot {
+    @apply w-1.5 h-1.5 rounded-full bg-accent-success shadow-[0_0_8px_rgba(32,201,151,0.8)];
+  }
+
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table th {
+    @apply text-left font-medium text-slate-400 px-3 py-2.5 border-b border-white/5 text-xs uppercase tracking-wider;
+  }
+  .data-table td {
+    @apply px-3 py-3 border-b border-white/5;
+  }
+  .data-table tr:hover td {
+    @apply bg-white/[0.02];
+  }
+  .data-table tr:nth-child(even) td {
+    @apply bg-deep-900/30;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md font-medium text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-accent-success to-teal-500 text-white hover:shadow-[0_0_18px_rgba(32,201,151,0.45)] hover:-translate-y-0.5;
+  }
+  .btn-danger {
+    @apply btn bg-gradient-to-r from-rose-500 to-accent-danger text-white hover:shadow-glow-danger;
+  }
+  .btn-warning {
+    @apply btn bg-gradient-to-r from-amber-500 to-accent-warning text-deep-900 hover:shadow-glow-warning;
+  }
+  .btn-ghost {
+    @apply btn bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .input-base {
+    @apply w-full px-3 py-2 rounded-md bg-deep-900/70 border border-white/10 text-slate-100 placeholder:text-slate-500 focus:border-accent-success/50 focus:shadow-[0_0_0_3px_rgba(32,201,151,0.1)] transition;
+  }
+
+  .divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent;
+  }
+
+  .pulse-dot {
+    @apply relative inline-flex w-2.5 h-2.5;
+  }
+  .pulse-dot::before {
+    content: "";
+    @apply absolute inset-0 rounded-full bg-current opacity-60 animate-ping;
+  }
+  .pulse-dot::after {
+    content: "";
+    @apply relative inline-flex w-2.5 h-2.5 rounded-full bg-current;
+  }
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 0.5px rgba(32, 201, 151, 0.3);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+}
